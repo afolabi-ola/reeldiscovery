@@ -1,6 +1,6 @@
-# ReelDiscovery — Florintech React Project
+# ReelDiscovery — React Project
 
-A movie and TV discovery application developed progressively during the Florintech React training programme.
+A movie and TV discovery application developed progressively during the React training programme.
 
 ReelDiscovery is our central learning project. Throughout the programme, we will build and improve the same application, introducing React concepts as the application grows and new requirements emerge.
 
