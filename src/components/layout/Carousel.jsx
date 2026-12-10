@@ -6,10 +6,13 @@ import {
   getImageUrl,
 } from '../../services/tmdbServices';
 import RatingBadge from '../ui/RatingBadge';
+import { useNavigate } from 'react-router';
 
 function Carousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [sliderMovies, setSliderMovies] = useState([]);
+  const navigate = useNavigate();
+
 
   const handleNextSlide = () => {
     setCurrentSlide((prev) =>
@@ -25,11 +28,13 @@ function Carousel() {
 
   useEffect(() => {
     const intervalId = setInterval(() => {
-      handleNextSlide();
+      setCurrentSlide((prev) =>
+        prev === sliderMovies.length - 1 ? 0 : prev + 1,
+      );
     }, 3000);
 
     return () => clearInterval(intervalId);
-  }, [currentSlide]);
+  }, [sliderMovies.length, currentSlide]);
 
   useEffect(() => {
     const fetchSliderData = async () => {
@@ -39,6 +44,10 @@ function Carousel() {
 
     fetchSliderData();
   }, []);
+
+  const handleViewDetails = (id) => {
+    navigate(`/movie-details/${id}`);
+  };
 
   return (
     <div className='border border-indigo-500 dark:border-slate-900 w-full h-[62vh] md:h-[70vh] rounded-2xl flex  text-slate-100 relative overflow-hidden'>
@@ -66,7 +75,11 @@ function Carousel() {
 
                 <RatingBadge rating={vote_average} voteCount={vote_count} />
 
-                <Button text={'View Details'} variant='secondary' />
+                <Button
+                  text={'View Details'}
+                  variant='secondary'
+                  onClick={() => handleViewDetails(id)}
+                />
               </div>
             </div>
           </div>

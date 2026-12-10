@@ -36,6 +36,7 @@ function AllTrendingMovies() {
               title={title || name}
               mediaType={media_type}
               rating={vote_average}
+              id={id}
             />
           );
         })}
